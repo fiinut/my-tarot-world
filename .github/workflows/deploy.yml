@@ -1,0 +1,37 @@
+name: Deploy Preact to GitHub Pages
+on:
+  push:
+    branches: ['main']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci || npm install
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```[cite: 1]
+
+<Callout title="อย่าเผลอเก็บ 2 ไฟล์ workflow ในโฟลเดอร์เดียวกัน" type="warning">
+  ถ้าก่อนหน้านี้กดสร้างเทมเพลตอื่นไปแล้วจนมีไฟล์ `.yml` ค้างอยู่ใน `.github/workflows/` ให้ลบไฟล์ซ้ำออก เหลือแค่ `deploy.yml` เพื่อกัน workflow รันชนกันหรือ deploy ผิดโฟลเดอร์
+</Callout>
+
+ถ้าหน้า Actions ยังขึ้น error ตอน `npm ci` หรือ `build` ให้ส่งชื่อ step ที่แดงมาดูได้เลยครับ
