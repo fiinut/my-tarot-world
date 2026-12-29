@@ -121,10 +121,9 @@ export function App() {
     if (!question.trim()) return;
     setLoading(true);
     setResult('');
-    const cardsSummary = slots
-      .map((s, i) => `${i + 1}. [${s.position}] ${s.card} (${s.reversed ? 'กลับหัว / Reversed' : 'ตั้งตรง / Upright'})`)
-      .join('
-');
+  const cardsSummary = slots
+    .map((s, i) => `${i + 1}. [${s.position}] ${s.card} (${s.reversed ? 'กลับหัว / Reversed' : 'ตั้งตรง / Upright'})`)
+    .join('\n');
 
     try {
       const prompt =
