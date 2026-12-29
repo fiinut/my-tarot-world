@@ -28,10 +28,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-```[cite: 1]
-
-<Callout title="อย่าเผลอเก็บ 2 ไฟล์ workflow ในโฟลเดอร์เดียวกัน" type="warning">
-  ถ้าก่อนหน้านี้กดสร้างเทมเพลตอื่นไปแล้วจนมีไฟล์ `.yml` ค้างอยู่ใน `.github/workflows/` ให้ลบไฟล์ซ้ำออก เหลือแค่ `deploy.yml` เพื่อกัน workflow รันชนกันหรือ deploy ผิดโฟลเดอร์
-</Callout>
-
-ถ้าหน้า Actions ยังขึ้น error ตอน `npm ci` หรือ `build` ให้ส่งชื่อ step ที่แดงมาดูได้เลยครับ
